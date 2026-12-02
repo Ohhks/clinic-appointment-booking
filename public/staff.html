@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Staff Portal — Lumina Eye Care</title>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="/">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>
+        </span>
+        <span>
+          <span class="brand-name">Lumina Eye Care</span>
+          <span class="brand-sub">Clinic Staff Operations</span>
+        </span>
+      </a>
+      <div class="nav-actions">
+        <a class="nav-link" href="/">Patient Booking</a>
+        <button id="logoutBtn" class="btn btn-ghost btn-sm" type="button" style="display:none;">Sign out</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <div id="staffAlert" class="alert alert-error" role="alert"></div>
+
+    <section id="loginSection" class="card" style="max-width:440px;margin:28px auto;">
+      <span class="hero-badge">Authorized Staff Only</span>
+      <h1 style="margin:0 0 6px;font-size:1.4rem;font-weight:800;">Staff Sign In</h1>
+      <p class="muted" style="margin:0 0 18px;">Log in to review daily schedules and update patient visit statuses.</p>
+      <form id="loginForm">
+        <div class="field" style="margin-bottom:12px;">
+          <label for="staffEmail">Staff Email</label>
+          <input id="staffEmail" type="email" value="staff@luminaeye.com" autocomplete="username" required />
+        </div>
+        <div class="field" style="margin-bottom:18px;">
+          <label for="staffPassword">Password</label>
+          <input id="staffPassword" type="password" placeholder="Enter staff password" autocomplete="current-password" required />
+        </div>
+        <button id="loginSubmitBtn" class="btn" type="submit" style="width:100%;">Sign In</button>
+      </form>
+      <p class="muted" style="margin-top:14px;font-size:0.82rem;">Demo login: <code>staff@luminaeye.com</code> / <code>Clinic@2026</code></p>
+    </section>
+
+    <section id="dashboardSection" style="display:none;">
+      <div class="hero" style="display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:12px;">
+        <div>
+          <h1 style="margin-bottom:4px;">Appointments Schedule</h1>
+          <p id="staffWelcome" class="muted"></p>
+        </div>
+        <button id="refreshBtn" class="btn btn-ghost btn-sm" type="button">Refresh</button>
+      </div>
+
+      <div class="card">
+        <div class="quick-pills">
+          <button class="pill-btn active" type="button" data-quick-date="today">Today</button>
+          <button class="pill-btn" type="button" data-quick-date="tomorrow">Tomorrow</button>
+          <button class="pill-btn" type="button" data-quick-date="all">All Dates</button>
+        </div>
+        <div class="row-4">
+          <div class="field">
+            <label for="filterDate">Date</label>
+            <input id="filterDate" type="date" />
+          </div>
+          <div class="field">
+            <label for="filterDoctor">Specialist</label>
+            <select id="filterDoctor">
+              <option value="">All specialists</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="filterStatus">Status</label>
+            <select id="filterStatus">
+              <option value="">All statuses</option>
+              <option value="booked">Booked</option>
+              <option value="attended">Attended</option>
+              <option value="cancelled">Cancelled</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="filterSearch">Search Patient</label>
+            <input id="filterSearch" type="search" placeholder="Name or phone…" />
+          </div>
+        </div>
+      </div>
+
+      <div class="stats-row">
+        <div class="stat-box"><div class="stat-label">Showing</div><div id="statTotal" class="stat-val">0</div></div>
+        <div class="stat-box"><div class="stat-label">Booked</div><div id="statBooked" class="stat-val" style="color:#0369a1;">0</div></div>
+        <div class="stat-box"><div class="stat-label">Attended</div><div id="statAttended" class="stat-val" style="color:var(--success);">0</div></div>
+        <div class="stat-box"><div class="stat-label">Cancelled</div><div id="statCancelled" class="stat-val" style="color:var(--danger);">0</div></div>
+      </div>
+
+      <div class="card">
+        <div class="table-wrap desktop-table">
+          <table>
+            <thead>
+              <tr>
+                <th>Time</th>
+                <th>Patient</th>
+                <th>Phone</th>
+                <th>Specialist</th>
+                <th>Status</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody id="appointmentsBody">
+              <tr><td colspan="6" class="muted">Loading…</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div id="mobileCards" class="mobile-cards"></div>
+      </div>
+    </section>
+  </main>
+
+  <script src="/staff.js"></script>
+</body>
+</html>

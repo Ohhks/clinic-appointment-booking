@@ -1,0 +1,14 @@
+{
+  "name": "lumina-eye-clinic-booking",
+  "version": "1.0.0",
+  "description": "Online appointment booking and staff management portal for a small eye clinic.",
+  "type": "module",
+  "main": "src/server.js",
+  "scripts": {
+    "start": "node src/server.js",
+    "test": "node --test tests/api.test.js"
+  },
+  "dependencies": {
+    "express": "^4.21.2"
+  }
+}

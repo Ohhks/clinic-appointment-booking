@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Lumina Eye Care — Online Appointment Booking</title>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="/">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>
+        </span>
+        <span>
+          <span class="brand-name">Lumina Eye Care</span>
+          <span class="brand-sub">Ophthalmology &amp; Vision Clinic</span>
+        </span>
+      </a>
+      <nav class="nav-actions">
+        <a class="nav-link" href="/staff">Staff Portal</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <span class="hero-badge">Instant Online Booking</span>
+      <h1>Book your eye specialist visit</h1>
+      <p>Pick your doctor, choose an open 30-minute consultation slot, and confirm in under 30 seconds.</p>
+      <div class="trust-strip">
+        <span class="trust-item"><span class="trust-dot"></span>Hours: 09:00 – 17:00</span>
+        <span class="trust-item"><span class="trust-dot"></span>Real-time slot locking (no double booking)</span>
+        <span class="trust-item"><span class="trust-dot"></span>3 Board-certified specialists</span>
+      </div>
+    </section>
+
+    <div id="formAlert" class="alert alert-error" role="alert"></div>
+
+    <section id="confirmationCard" class="card ticket" style="display:none;" aria-live="polite">
+      <div class="step-head">
+        <h2 class="step-title">Appointment Confirmed</h2>
+        <span id="confirmRef" class="pill-info"></span>
+      </div>
+      <p class="muted" style="margin:0;">Please arrive 10 minutes before your slot with any prior vision prescriptions.</p>
+      <div id="ticketGrid" class="ticket-grid"></div>
+      <div class="actions">
+        <button id="downloadIcsBtn" class="btn btn-ghost" type="button">Add to Calendar (.ics)</button>
+        <button id="bookAnotherBtn" class="btn" type="button">Book another appointment</button>
+      </div>
+    </section>
+
+    <form id="bookingForm" novalidate>
+      <section class="card">
+        <div class="step-head">
+          <h2 class="step-title"><span class="step-num">1</span> Choose a Specialist</h2>
+        </div>
+        <div id="doctorGrid" class="doctor-grid">
+          <p class="muted">Loading specialists…</p>
+        </div>
+      </section>
+
+      <section class="card">
+        <div class="step-head">
+          <h2 class="step-title"><span class="step-num">2</span> Pick Date &amp; Available Slot</h2>
+          <span id="availBadge" class="pill-info">Checking…</span>
+        </div>
+        <div class="field" style="max-width:260px;">
+          <label for="dateInput">Appointment Date</label>
+          <input id="dateInput" type="date" required />
+        </div>
+        <div id="slotsWrap">
+          <p class="muted">Select a doctor and date to view free slots.</p>
+        </div>
+        <div class="legend">
+          <span><i class="leg-box"></i> Available</span>
+          <span><i class="leg-box leg-sel"></i> Selected</span>
+          <span><i class="leg-box leg-off"></i> Already booked</span>
+        </div>
+      </section>
+
+      <section class="card">
+        <div class="step-head">
+          <h2 class="step-title"><span class="step-num">3</span> Patient Details</h2>
+        </div>
+        <div class="row-2">
+          <div class="field">
+            <label for="patientName">Full Name</label>
+            <input id="patientName" type="text" placeholder="e.g. Aarav Sharma" minlength="2" maxlength="80" autocomplete="name" required />
+          </div>
+          <div class="field">
+            <label for="patientPhone">Phone Number</label>
+            <input id="patientPhone" type="tel" placeholder="e.g. +91 9876543210" autocomplete="tel" required />
+          </div>
+        </div>
+        <div class="booking-bar">
+          <div id="selectionPreview" class="selection-preview">Select a time slot above to continue.</div>
+          <button id="submitBtn" class="btn" type="submit">Confirm Appointment</button>
+        </div>
+      </section>
+    </form>
+  </main>
+
+  <script src="/app.js"></script>
+</body>
+</html>
